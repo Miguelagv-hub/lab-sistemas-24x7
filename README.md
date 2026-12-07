@@ -22,6 +22,9 @@ Laboratorio práctico de administración de sistemas, monitorización con Promet
 <img width="721" height="408" alt="Captura de pantalla 2026-11-25 104841" src="https://github.com/user-attachments/assets/6f12ec1c-b181-4920-94a2-b1346d7b5174" />
 <img width="959" height="182" alt="Captura de pantalla 2026-11-25 111008" src="https://github.com/user-attachments/assets/4407c788-9a29-4b28-bc55-f110bb6a1902" />
 <img width="905" height="226" alt="Captura de pantalla 2026-11-25 110649" src="https://github.com/user-attachments/assets/05a3b365-4480-4735-87e9-72bed4303809" />
+<img width="787" height="85" alt="Captura de pantalla 2026-12-07 185146" src="https://github.com/user-attachments/assets/37b77bb9-e5b6-4076-8980-3d20e2a88d66" />
+<img width="858" height="130" alt="Captura de pantalla 2026-12-07 184836" src="https://github.com/user-attachments/assets/b8341631-aa63-4c6e-b244-3d821d031c1b" />
+
 
 
 
