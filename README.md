@@ -1,34 +1,21 @@
 ﻿# lab-sistemas-24x7
 
-Laboratorio practico de administracion de sistemas, monitorizacion (Prometheus y Grafana) y scripts de explotacion 24x7 en PowerShell.
+Laboratorio práctico de administración de sistemas, monitorización con Prometheus y Grafana sobre Docker, infraestructura como código con Terraform y scripts de soporte 24x7 en PowerShell.
 
-\# lab-sistemas-24x7
+## Componentes del proyecto
+- **docker-compose.yml**: Levanta los contenedores de Prometheus (puerto 9090), Grafana (puerto 3000) y el emulador AWS local MiniStack (puerto 4566).
+- **prometheus.yml**: Configuración de recolección de métricas.
+- **scripts/chequeo_sistema.ps1**: Revisa espacio en disco, contenedores Docker activos y puertos abiertos.
+- **scripts/registro_incidencias.ps1**: Detecta caídas de servicios o falta de espacio y guarda el fallo en `incidencias.log`.
+- **infra-aws/main.tf**: Aprovisiona con Terraform (`hashicorp/aws`) el bucket S3 `lab-sistemas-24x7-bucket` y la cola SQS `lab-sistemas-24x7-cola` en el endpoint local.
+- **subir_incidencias_s3.ps1**: Envía `incidencias.log` con marca de tiempo al bucket S3 local (`http://localhost:4566/lab-sistemas-24x7-bucket`).
 
-
-
-Laboratorio práctico de administración de sistemas, monitorización con Prometheus y Grafana sobre Docker, y scripts de soporte 24x7 en PowerShell.
-
-
-
-\## Componentes del proyecto
-
-\- \*\*docker-compose.yml\*\*: Levanta los contenedores de Prometheus (puerto 9090) y Grafana (puerto 3000).
-
-\- \*\*prometheus.yml\*\*: Configuración de recolección de métricas.
-
-\- \*\*scripts/chequeo\_sistema.ps1\*\*: Revisa espacio en disco, contenedores Docker activos y puertos abiertos.
-
-\- \*\*scripts/registro\_incidencias.ps1\*\*: Detecta caídas de servicios o falta de espacio y guarda el fallo en `incidencias.log`.
-
-
-
-\## Cómo usarlo
-
-1\. Arrancar los contenedores: `docker compose up -d`
-
-2\. Revisar el sistema: `.\\scripts\\chequeo\_sistema.ps1`
-
-3\. Vigilar incidencias: `.\\scripts\\registro\_incidencias.ps1`
+## Cómo usarlo
+1. Arrancar los contenedores: `docker compose up -d`
+2. Revisar el sistema: `.\scripts\chequeo_sistema.ps1`
+3. Vigilar incidencias: `.\scripts\registro_incidencias.ps1`
+4. Desplegar infraestructura AWS local: `cd .\infra-aws && terraform init && terraform apply`
+5. Subir incidencias al bucket S3 local: `.\subir_incidencias_s3.ps1`
 
 
 ## Evidencias del laboratorio
