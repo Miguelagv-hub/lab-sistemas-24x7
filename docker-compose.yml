@@ -19,3 +19,10 @@
     depends_on:
       - prometheus
     restart: unless-stopped
+
+  aws-emulator:
+    image: ministackorg/ministack:latest
+    container_name: lab_aws_emulator
+    ports:
+      - "4566:4566"
+    restart: unless-stopped
